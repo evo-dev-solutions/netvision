@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-i18n="meta.title">NetVision — see how the Internet actually works</title>
+    <meta
+      name="description"
+      data-i18n-attr="content:meta.description"
+      content="Follow every packet of a page load: DNS, TCP, TLS and HTTP across routers, firewalls, proxies and load balancers, with latency, packet loss and a step-by-step mode."
+    />
+    <meta name="theme-color" content="#fbfaf6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NetVision — see how the Internet actually works" />
+    <meta property="og:description" content="Every packet of a page load, step by step: DNS, TCP, TLS, HTTP." />
+    <meta property="og:image" content="https://evo-dev-solutions.netlify.app/netvision/social-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#map" data-i18n="skip">Skip to the network</a>
+    <header class="top">
+      <a class="brand" href="./" aria-label="NetVision">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="6" cy="16" r="3" />
+          <circle cx="26" cy="8" r="3" />
+          <circle cx="26" cy="24" r="3" />
+          <circle cx="16" cy="16" r="3" />
+          <path d="M9 16h4M18.6 14.5l4.8-4.5M18.6 17.5l4.8 4.5" />
+        </svg>
+        <span><b>NetVision</b><small>Evo Dev Solutions</small></span>
+      </a>
+      <form id="url-form" class="urlbar" autocomplete="off">
+        <label class="sr-only" for="url" data-i18n="url.label">Address</label>
+        <span id="lock" class="lock" aria-hidden="true">🔒</span>
+        <input id="url" value="https://shop.example.com/cart" spellcheck="false" />
+        <button class="btn primary" type="submit" data-i18n="go">Load page</button>
+      </form>
+      <nav class="actions">
+        <button
+          id="btn-theme"
+          class="btn icon"
+          aria-label="Toggle light or dark theme"
+          data-i18n-attr="aria-label:theme;title:theme"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>
+        </button>
+        <button
+          id="btn-lang"
+          class="btn icon lang"
+          aria-label="Passer en français"
+          title="Français"
+          data-i18n-attr="aria-label:lang.label;title:lang.title"
+        >
+          FR
+        </button>
+        <a
+          class="btn ghost hide-sm"
+          href="https://github.com/evo-dev-solutions/netvision"
+          target="_blank"
+          rel="noopener"
+          data-i18n="nav.source"
+          >Source ↗</a
+        >
+      </nav>
+    </header>
+
+    <main class="app">
+      <section class="stage">
+        <div class="map-wrap">
+          <svg
+            id="map"
+            class="map"
+            viewBox="0 0 1100 480"
+            role="img"
+            aria-label="Network map"
+            data-i18n-attr="aria-label:canvas.label"
+          ></svg>
+          <p class="note" data-i18n="model.note">Educational model.</p>
+          <div id="onboard" class="onboard" hidden role="dialog" aria-labelledby="onboard-title">
+            <h3 id="onboard-title" data-i18n="onboard.title">Welcome to NetVision</h3>
+            <p data-i18n="onboard.text"></p>
+            <button class="btn primary" id="onboard-ok" data-i18n="onboard.ok">Show me</button>
+          </div>
+        </div>
+        <div class="stepbar">
+          <div class="ctrls">
+            <button
+              class="btn icon"
+              id="btn-restart"
+              aria-label="From the start"
+              data-i18n-attr="aria-label:ctl.restart;title:ctl.restart"
+            >
+              ⏮
+            </button>
+            <button
+              class="btn icon"
+              id="btn-prev"
+              aria-label="Previous packet"
+              data-i18n-attr="aria-label:ctl.prev;title:ctl.prev"
+            >
+              ◀
+            </button>
+            <button class="btn primary play" id="btn-play" aria-pressed="false">
+              <span id="play-label" data-i18n="ctl.play">Play</span>
+            </button>
+            <button class="btn icon" id="btn-next" aria-label="Next packet" data-i18n-attr="aria-label:ctl.next;title:ctl.next">
+              ▶
+            </button>
+            <div class="speed" role="radiogroup" aria-label="Speed" data-i18n-attr="aria-label:ctl.speed">
+              <button role="radio" data-speed="0.5" aria-checked="false">½×</button>
+              <button role="radio" data-speed="1" aria-checked="true">1×</button>
+              <button role="radio" data-speed="3" aria-checked="false">3×</button>
+            </div>
+            <output id="counter" class="counter"></output>
+          </div>
+          <article id="explain" class="explain" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="box">
+          <h2 data-i18n="sc.title">Scenarios</h2>
+          <div id="scenarios" class="chips"></div>
+        </section>
+        <section class="box">
+          <h2 data-i18n="opt.title">Network conditions</h2>
+          <label class="tog"><input type="checkbox" id="o-https" checked /> <span data-i18n="opt.https">HTTPS (TLS)</span></label>
+          <label class="tog"><input type="checkbox" id="o-dns" /> <span data-i18n="opt.dns">DNS already cached</span></label>
+          <label class="tog"
+            ><input type="checkbox" id="o-proxy" /> <span data-i18n="opt.proxy">Through a corporate proxy</span></label
+          >
+          <label class="tog"
+            ><input type="checkbox" id="o-fw" checked />
+            <span data-i18n="opt.fw">Firewall blocks plain HTTP (port 80)</span></label
+          >
+          <label class="rng"
+            ><span><span data-i18n="opt.loss">Wi-Fi packet loss</span> <output id="o-loss-out"></output></span
+            ><input type="range" id="o-loss" min="0" max="40" step="5" value="0"
+          /></label>
+          <label class="rng"
+            ><span><span data-i18n="opt.distance">Distance (latency ×)</span> <output id="o-dist-out"></output></span
+            ><input type="range" id="o-dist" min="1" max="8" step="1" value="1"
+          /></label>
+          <label class="rng"
+            ><span data-i18n="opt.lb">Load balancing</span>
+            <select id="o-lb">
+              <option value="round-robin" data-i18n="opt.rr">Round robin</option>
+              <option value="least-conn" data-i18n="opt.lc">Least connections</option>
+            </select>
+          </label>
+          <p class="hint" data-i18n="opt.cutHint">Click a link on the map to cut or restore it.</p>
+        </section>
+        <section class="box">
+          <h2 data-i18n="insp.title">Packet inspector</h2>
+          <div id="inspector" class="insp"></div>
+        </section>
+        <section class="box">
+          <h2 data-i18n="wf.title">Waterfall</h2>
+          <div id="waterfall" class="wf"></div>
+        </section>
+      </aside>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">NetVision needs JavaScript.</p></noscript>
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>
