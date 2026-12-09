@@ -1,6 +1,6 @@
 # NetVision launch kit (drafts, not posted)
 
-Live: https://evo-dev-solutions.netlify.app/netvision/ · Code: https://github.com/evo-dev-solutions/netvision
+Live: https://evo-dev-solutions.github.io/netvision/ · Code: https://github.com/evo-dev-solutions/netvision
 
 ## One-liner
 
