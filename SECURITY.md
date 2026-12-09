@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release on `main` (deployed at https://evo-dev-solutions.netlify.app/netvision/) is supported.
+Only the latest release on `main` (deployed at https://evo-dev-solutions.github.io/netvision/) is supported.
 
 ## Reporting a vulnerability
 
